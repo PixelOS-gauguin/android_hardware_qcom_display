@@ -822,6 +822,11 @@ bool IsUBwcEnabled(int format, uint64_t usage) {
     return true;
   }
 
+  // The video encoder misreads GPU-written UBWC RGB, so keep encoder RGB input linear.
+  if ((usage & BufferUsage::VIDEO_ENCODER) && IsUncompressedRGBFormat(format)) {
+    return false;
+  }
+
   // Allow UBWC, if an OpenGL client sets UBWC usage flag and GPU plus MDP
   // support the format. OR if a non-OpenGL client like Rotator, sets UBWC
   // usage flag and MDP supports the format.
