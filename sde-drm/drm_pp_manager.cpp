@@ -30,7 +30,11 @@
 #ifdef PP_DRM_ENABLE
 #include <xf86drm.h>
 #include <xf86drmMode.h>
+#if __has_include(<display/drm/msm_drm_pp.h>)
+#include <display/drm/msm_drm_pp.h>
+#else
 #include <drm/msm_drm_pp.h>
+#endif
 #endif
 #include <drm_logger.h>
 #include <cstring>

@@ -45,7 +45,11 @@
 #include "sdm_types.h"
 
 #ifdef FOD_ZPOS
+#if __has_include(<display/drm/sde_drm.h>)
+#include <display/drm/sde_drm.h>
+#else
 #include <drm/sde_drm.h>
+#endif
 #endif
 
 namespace sdm {

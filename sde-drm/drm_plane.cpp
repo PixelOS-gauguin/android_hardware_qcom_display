@@ -72,7 +72,11 @@
 // version drm/drm.h
 #include <drm_logger.h>
 #include <drm/drm_fourcc.h>
+#if __has_include(<display/drm/sde_drm.h>)
+#include <display/drm/sde_drm.h>
+#else
 #include <drm/sde_drm.h>
+#endif
 
 #include <cstring>
 #include <map>

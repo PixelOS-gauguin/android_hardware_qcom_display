@@ -30,7 +30,11 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <drm.h>
+#if __has_include(<display/drm/sde_drm.h>)
+#include <display/drm/sde_drm.h>
+#else
 #include <drm/sde_drm.h>
+#endif
 #include <drm_logger.h>
 #include <errno.h>
 #include <stdlib.h>

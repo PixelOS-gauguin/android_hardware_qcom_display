@@ -34,7 +34,11 @@
 #ifdef USE_LEGACY_BUFFER_ALIGNMENT
 #include <media/msm_media_info_legacy.h>
 #else
+#if __has_include(<vidc/media/msm_media_info.h>)
+#include <vidc/media/msm_media_info.h>
+#else
 #include <media/msm_media_info.h>
+#endif
 #endif
 #endif
 

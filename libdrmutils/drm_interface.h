@@ -39,10 +39,18 @@
 #include "xf86drm.h"
 #include "xf86drmMode.h"
 #include <drm/msm_drm.h>
+#if __has_include(<display/drm/msm_drm_pp.h>)
+#include <display/drm/msm_drm_pp.h>
+#else
 #include <drm/msm_drm_pp.h>
+#endif
 
-#ifdef KERNEL_5_4
+#if defined(KERNEL_5_4) || __has_include(<display/drm/sde_drm.h>)
+#if __has_include(<display/drm/sde_drm.h>)
+#include <display/drm/sde_drm.h>
+#else
 #include <drm/sde_drm.h>
+#endif
 #endif
 
 namespace sde_drm {

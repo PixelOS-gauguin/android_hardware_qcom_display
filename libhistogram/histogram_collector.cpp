@@ -33,7 +33,11 @@
 #include <vector>
 
 #include <drm/msm_drm.h>
+#if __has_include(<display/drm/msm_drm_pp.h>)
+#include <display/drm/msm_drm_pp.h>
+#else
 #include <drm/msm_drm_pp.h>
+#endif
 #include <xf86drm.h>
 #include <xf86drmMode.h>
 

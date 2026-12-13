@@ -37,8 +37,12 @@
 // that doesn't use keyword "virtual" for a variable name. Not doing so leads to the kernel version
 // of drm.h being included causing compilation to fail
 #include <drm/msm_drm.h>
-#ifdef KERNEL_5_4
+#if defined(KERNEL_5_4) || __has_include(<display/drm/sde_drm.h>)
+#if __has_include(<display/drm/sde_drm.h>)
+#include <display/drm/sde_drm.h>
+#else
 #include <drm/sde_drm.h>
+#endif
 #endif
 #include <algorithm>
 #include <iterator>
